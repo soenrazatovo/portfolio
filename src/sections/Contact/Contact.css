@@ -1,0 +1,29 @@
+.contact {
+  padding-block: 55px;
+  border-top: 1px solid var(--color-line);
+}
+
+.contact h2 {
+  margin-bottom: 0;
+  color: var(--color-text);
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 0.95;
+}
+
+.contact h2 span {
+  color: var(--color-muted);
+}
+
+.contact-inline-link {
+  border-bottom: 1px solid var(--color-accent);
+}
+
+.contact-inline-link:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 780px) {
+  .contact {
+    padding-block: 55px;
+  }
+}

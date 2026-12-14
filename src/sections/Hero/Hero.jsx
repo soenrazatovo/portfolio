@@ -1,3 +1,5 @@
+import './Hero.css'
+
 function HeroSection() {
   return (
     <section className="hero section-frame" id="accueil">

@@ -1,4 +1,5 @@
-import SectionHeading from '../components/SectionHeading'
+import SectionHeading from '../../components/SectionHeading/SectionHeading'
+import './Specialties.css'
 
 function SpecialtiesSection({ slamBlocks }) {
   return (

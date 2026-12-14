@@ -1,0 +1,52 @@
+.technologies-section {
+  padding-block: 110px;
+  border-top: 1px solid var(--color-line);
+}
+
+.technology-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 22px 32px;
+}
+
+.technology-logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  transition: color 180ms ease;
+}
+
+.technology-logo:hover {
+  color: var(--color-text);
+}
+
+.technology-mark {
+  display: inline;
+  width: auto;
+  height: auto;
+  color: var(--color-accent);
+  background: transparent;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.technology-logo:nth-child(3n) .technology-mark {
+  color: var(--color-accent-secondary);
+}
+
+.technology-logo:nth-child(4n) .technology-mark {
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+}
+
+@media (max-width: 780px) {
+  .technologies-section {
+    padding-block: 75px;
+  }
+}

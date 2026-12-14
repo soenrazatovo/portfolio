@@ -1,3 +1,5 @@
+import './About.css'
+
 function AboutSection() {
   return (
     <section className="about section-frame" aria-labelledby="about-title">

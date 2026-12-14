@@ -1,4 +1,5 @@
-import SectionHeading from '../components/SectionHeading'
+import SectionHeading from '../../components/SectionHeading/SectionHeading'
+import './Technologies.css'
 
 function TechnologiesSection({ technologies }) {
   return (

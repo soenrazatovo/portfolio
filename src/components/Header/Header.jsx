@@ -1,3 +1,5 @@
+import './Header.css'
+
 function Header({ navigation }) {
   return (
     <header className="site-header">

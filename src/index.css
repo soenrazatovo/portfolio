@@ -86,7 +86,7 @@ h2 em {
 }
 
 .eyebrow {
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   color: var(--color-accent);
   font-size: 11px;
   font-weight: 700;
@@ -98,7 +98,7 @@ h2 em {
   display: inline-flex;
   align-items: center;
   gap: 20px;
-  padding: 15px 18px;
+  padding: 16px 20px;
   font-size: 12px;
   font-weight: 700;
 }
@@ -139,7 +139,7 @@ h2 em {
   .section-frame,
   .site-header,
   .site-footer {
-    width: min(calc(100% - 36px), var(--max-width));
+    width: min(calc(100% - 40px), var(--max-width));
   }
 }
 

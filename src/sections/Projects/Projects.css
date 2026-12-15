@@ -1,0 +1,140 @@
+.projects-section {
+  padding-block: 112px;
+  border-top: 1px solid var(--color-line);
+}
+
+.projects-category {
+  margin-left: 0;
+}
+
+.projects-category-content {
+  margin-left: 24px;
+}
+
+.projects-category-title {
+  margin-bottom: 28px;
+  font-size: 30px;
+}
+
+.projects-school-projects,
+.projects-personal-projects {
+  margin-top: 56px;
+}
+
+.experience-card,
+.project-card,
+.school-project-card {
+  padding: 24px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.experience-card h4,
+.project-card h4,
+.school-project-card h4 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.project-period {
+  margin-bottom: 12px;
+  color: var(--color-accent-secondary);
+  font-size: 12px;
+}
+
+.experience-organization {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.experience-card ul,
+.project-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.experience-card ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.experience-card li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.experience-card li::before {
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  content: '•';
+}
+
+.project-card li::marker {
+  color: var(--color-accent);
+}
+
+.project-card > p:not(.project-period),
+.school-project-card p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-bottom: 4px;
+  color: var(--color-accent);
+  border-bottom: 1px solid currentColor;
+  font-size: 12px;
+}
+
+.project-link:hover {
+  color: var(--color-accent-secondary);
+}
+
+.school-project-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.school-project-card h4 {
+  margin-bottom: 8px;
+}
+
+.school-project-card .project-link {
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
+@media (max-width: 780px) {
+  .projects-section {
+    padding-block: 76px;
+  }
+
+  .projects-category-content {
+    margin-left: 16px;
+  }
+
+  .projects-category-title {
+    font-size: 25px;
+  }
+
+  .school-project-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

@@ -1,52 +1,82 @@
 .technologies-section {
-  padding-block: 110px;
+  padding-block: 112px;
   border-top: 1px solid var(--color-line);
 }
 
+.skill-groups {
+  display: grid;
+  gap: 32px;
+}
+
+.skill-group {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+}
+
+.skill-group h3 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
 .technology-grid {
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 22px 32px;
+  gap: 12px;
+  list-style: none;
 }
 
 .technology-logo {
   display: inline-flex;
-  align-items: baseline;
-  gap: 9px;
-  padding: 0;
-  color: var(--color-muted);
-  font-size: 13px;
-  transition: color 180ms ease;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 12px 8px 8px;
+  color: var(--color-text);
+  color: color-mix(in srgb, var(--skill-color, var(--color-text)) 24%, var(--color-text));
+  border: 1px solid var(--color-line);
+  font-size: 12px;
+  transition: color 180ms ease, border-color 180ms ease;
 }
 
 .technology-logo:hover {
-  color: var(--color-text);
+  color: color-mix(in srgb, var(--skill-color, var(--color-text)) 36%, var(--color-text));
+  border-color: var(--skill-color, var(--color-accent));
 }
 
-.technology-mark {
-  display: inline;
-  width: auto;
-  height: auto;
-  color: var(--color-accent);
-  background: transparent;
-  font-family: monospace;
-  font-size: 12px;
-  font-weight: 700;
+.skill-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 6px;
+  border-radius: 4px;
+  background: #f4f1ed;
 }
 
-.technology-logo:nth-child(3n) .technology-mark {
-  color: var(--color-accent-secondary);
+.skill-icon-image {
+  object-fit: contain;
+  padding: 2px;
 }
 
-.technology-logo:nth-child(4n) .technology-mark {
-  color: var(--color-text);
-  background: transparent;
-  border: 0;
+.skill-icon-digital-ai {
+  width: 52px;
+  flex-basis: 52px;
+  padding: 6px 4px;
+  background: var(--color-background);
+}
+
+.skill-icon-generic {
+  fill: none;
+  color: #242424;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 
 @media (max-width: 780px) {
   .technologies-section {
-    padding-block: 75px;
+    padding-block: 76px;
   }
 }

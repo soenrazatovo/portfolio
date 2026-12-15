@@ -1,30 +1,81 @@
+import { useEffect } from 'react'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
 import AboutSection from './sections/About/About'
 import ContactSection from './sections/Contact/Contact'
-import DocumentationSection from './sections/Documentation/Documentation'
+import FormationSection from './sections/Formation/Formation'
 import HeroSection from './sections/Hero/Hero'
-import SpecialtiesSection from './sections/Specialties/Specialties'
+import ProjectsSection from './sections/Projects/Projects'
 import TechnologiesSection from './sections/Technologies/Technologies'
 import VeilleSection from './sections/Veille/Veille'
-import { documentationItems, navigation, slamBlocks, technologies, technologyVeilles } from './data/portfolioData'
+import {
+  aboutContent,
+  education,
+  experiences,
+  formationContent,
+  heroContent,
+  navigation,
+  personalProjects,
+  profile,
+  projectsContent,
+  sectionNumbers,
+  schoolProjects,
+  siteMetadata,
+  skillGroups,
+  skillsContent,
+  slamBlocks,
+  specialties,
+  specialtyContent,
+  technologyVeilles,
+  watchContent,
+} from './data/portfolioData'
 
 function App() {
+  useEffect(() => {
+    document.title = siteMetadata.title
+
+    const description = document.querySelector('meta[name="description"]')
+    if (description) {
+      description.setAttribute('content', siteMetadata.description)
+    }
+  }, [])
+
   return (
     <div className="site-shell">
-      <Header navigation={navigation} />
+      <Header navigation={navigation} profile={profile} />
 
       <main>
-        <HeroSection />
-        <AboutSection />
-        <SpecialtiesSection slamBlocks={slamBlocks} />
-        <DocumentationSection documentationItems={documentationItems} />
-        <VeilleSection technologyVeilles={technologyVeilles} />
-        <TechnologiesSection technologies={technologies} />
-        <ContactSection />
+        <HeroSection content={heroContent} profile={profile} />
+        <AboutSection content={aboutContent} sectionNumber={sectionNumbers.about} />
+        <ProjectsSection
+          content={projectsContent}
+          experiences={experiences}
+          personalProjects={personalProjects}
+          schoolProjects={schoolProjects}
+          sectionNumber={sectionNumbers.projects}
+        />
+        <FormationSection
+          content={formationContent}
+          education={education}
+          specialtyContent={specialtyContent}
+          specialties={specialties}
+          slamBlocks={slamBlocks}
+          sectionNumber={sectionNumbers.formation}
+        />
+        <VeilleSection
+          content={watchContent}
+          technologyVeilles={technologyVeilles}
+          sectionNumber={sectionNumbers.watch}
+        />
+        <TechnologiesSection
+          content={skillsContent}
+          skillGroups={skillGroups}
+          sectionNumber={sectionNumbers.skills}
+        />
+        <ContactSection profile={profile} />
       </main>
 
-      <Footer />
+      <Footer profile={profile} />
     </div>
   )
 }

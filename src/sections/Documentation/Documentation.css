@@ -56,9 +56,9 @@
   font-size: 17px;
 }
 
-.icon-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
+.icon-button:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 @media (max-width: 780px) {
@@ -78,14 +78,11 @@
   }
 
   .document-status {
-    position: absolute;
-    right: 0;
-    bottom: 26px;
-    margin: 0;
+    display: none;
   }
 
   .icon-button {
-    display: none;
+    flex: 0 0 38px;
   }
 
   .document-main {

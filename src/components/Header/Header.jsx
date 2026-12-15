@@ -1,9 +1,9 @@
 import './Header.css'
 
-function Header({ navigation }) {
+function Header({ navigation, profile }) {
   return (
     <header className="site-header">
-      <a className="brand" href="#accueil" aria-label="Retour à l'accueil"><span className="brand-mark">RS</span><span className="brand-name">RAZATOVO Soen</span></a>
+      <a className="brand" href="#accueil" aria-label="Retour à l'accueil"><span className="brand-mark">{profile.brandMark}</span><span className="brand-name">{profile.name}</span></a>
       <nav className="main-navigation" aria-label="Navigation principale">
         {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
       </nav>

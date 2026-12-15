@@ -1,11 +1,32 @@
 import SectionHeading from '../../components/SectionHeading/SectionHeading'
 import './Documentation.css'
 
-function DocumentationSection({ documentationItems }) {
+function DocumentationSection({ content, documentationItems, sectionNumber }) {
   return (
     <section className="documentation-section section-frame" id="documentations" aria-labelledby="documentation-title">
-      <SectionHeading eyebrow="Ressources" title="Documentations & projets" description="Retrouvez ici les documents qui retracent mes apprentissages, mes réalisations et les compétences mobilisées." />
-      <div className="document-list" id="documentation-title">{documentationItems.map((item) => <article className="document-row" key={item.number}><span className="document-number">{item.number}</span><div className="document-main"><p className="document-category">{item.category}</p><h3>{item.title}</h3><p>{item.description}</p></div><span className="document-status">{item.status}</span><button className="icon-button" type="button" disabled aria-label={`${item.title} bientôt disponible`}>↗</button></article>)}</div>
+      <SectionHeading
+        eyebrow={content.eyebrow}
+        title={content.title}
+        description={content.description}
+        number={sectionNumber}
+        titleId="documentation-title"
+      />
+      <div className="document-list">
+        {documentationItems.map((item) => (
+          <article className="document-row" key={item.number}>
+            <span className="document-number">{item.number}</span>
+            <div className="document-main">
+              <p className="document-category">{item.category}</p>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+            <span className="document-status">{item.linkPlaceholder ? 'Lien à renseigner' : 'Disponible'}</span>
+            <a className="icon-button" href={item.href} aria-label={`${item.linkLabel} — ${item.title}`}>
+              ↗
+            </a>
+          </article>
+        ))}
+      </div>
     </section>
   )
 }

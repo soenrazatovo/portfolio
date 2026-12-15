@@ -54,7 +54,7 @@
 }
 
 .header-cta {
-  gap: 10px;
+  gap: 12px;
   color: var(--color-accent);
   font-size: 13px;
 }
@@ -70,8 +70,10 @@
   .main-navigation {
     order: 3;
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
+    row-gap: 12px;
     font-size: 11px;
   }
 

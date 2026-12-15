@@ -1,5 +1,5 @@
-.specialties {
-  padding-block: 110px;
+.specialites {
+  padding-block: 112px;
   border-top: 1px solid var(--color-line);
 }
 
@@ -48,7 +48,7 @@
 }
 
 .card-badge {
-  padding: 6px 9px;
+  padding: 8px;
   border: 1px solid rgba(17, 17, 16, 0.35);
   font-size: 9px;
   text-transform: uppercase;
@@ -56,7 +56,7 @@
 
 .specialty-card h3 {
   margin-top: 80px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-size: 45px;
 }
 
@@ -76,8 +76,8 @@
 }
 
 .slam-blocks {
-  margin-top: 70px;
-  padding-top: 35px;
+  margin-top: 72px;
+  padding-top: 36px;
   border-top: 1px solid var(--color-line);
 }
 
@@ -94,7 +94,7 @@
 
 .slam-blocks-heading h3 {
   max-width: 600px;
-  margin-bottom: 34px;
+  margin-bottom: 36px;
   font-size: 30px;
   line-height: 1.05;
 }
@@ -102,13 +102,13 @@
 .slam-block-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
+  gap: 4px;
   background: var(--color-line);
 }
 
 .slam-block {
   min-height: 190px;
-  padding: 22px;
+  padding: 24px;
   background: var(--color-background);
 }
 
@@ -120,7 +120,7 @@
 
 .slam-block h4 {
   max-width: 250px;
-  margin: 35px 0 14px;
+  margin: 36px 0 16px;
   font-size: 16px;
   line-height: 1.3;
 }
@@ -133,8 +133,8 @@
 }
 
 @media (max-width: 780px) {
-  .specialties {
-    padding-block: 75px;
+  .specialites {
+    padding-block: 76px;
   }
 
   .specialty-list {
@@ -156,7 +156,7 @@
   }
 
   .slam-blocks {
-    margin-top: 55px;
+    margin-top: 56px;
   }
 
   .slam-blocks-heading {
@@ -165,7 +165,7 @@
   }
 
   .slam-blocks-heading h3 {
-    margin-bottom: 26px;
+    margin-bottom: 28px;
   }
 
   .slam-block-list {
@@ -177,6 +177,6 @@
   }
 
   .slam-block h4 {
-    margin-top: 22px;
+    margin-top: 24px;
   }
 }

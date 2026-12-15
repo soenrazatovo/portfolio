@@ -1,60 +1,102 @@
 .about {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 70px;
-  padding-block: 110px;
+  padding-block: 112px;
   border-top: 1px solid var(--color-line);
 }
 
-.about-label {
+.about-heading {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  color: var(--color-muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 52px;
 }
 
-.section-index {
-  color: var(--color-accent);
-  font-family: monospace;
-}
-
-.about-content h2 {
+.about-heading > div {
   max-width: 760px;
-  margin-bottom: 42px;
+}
+
+.about-heading h2 {
+  margin-bottom: 0;
   font-size: clamp(38px, 5vw, 66px);
   line-height: 0.98;
 }
 
-.about-columns {
-  display: grid;
-  max-width: 800px;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  color: var(--color-muted);
-  font-size: 14px;
-  line-height: 1.8;
+.section-heading-number {
+  flex: 0 0 auto;
+  color: transparent;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(94px, 13vw, 170px);
+  line-height: 0.65;
+  -webkit-text-stroke: 1.5px rgba(169, 138, 197, 0.68);
 }
 
-.about-columns strong {
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  border: 1px solid var(--color-line);
+  background: var(--color-line);
+}
+
+.about-block {
+  min-height: 240px;
+  padding: 28px;
+  background: var(--color-background);
+}
+
+.about-block h3 {
+  min-height: 54px;
+  margin-bottom: 20px;
   color: var(--color-accent);
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.about-block p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-block {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 780px) {
   .about {
-    grid-template-columns: 1fr;
-    gap: 34px;
-    padding-block: 75px;
+    padding-block: 76px;
   }
 
-  .about-content h2 {
-    margin-bottom: 30px;
+  .about-heading {
+    margin-bottom: 32px;
   }
 
-  .about-columns {
+  .about-heading h2 {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .about-heading .section-heading-number {
+    font-size: clamp(66px, 19vw, 105px);
+  }
+
+  .about-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+  }
+
+  .about-block {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .about-block h3 {
+    min-height: 0;
+    margin-bottom: 12px;
   }
 }

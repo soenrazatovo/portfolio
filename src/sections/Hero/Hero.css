@@ -45,7 +45,7 @@ h1 {
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 28px;
   flex-wrap: wrap;
 }
 
@@ -97,8 +97,8 @@ h1 {
   display: flex;
   min-height: 36px;
   align-items: center;
-  gap: 6px;
-  padding: 0 14px;
+  gap: 8px;
+  padding: 0 16px;
   border-bottom: 1px solid rgba(244, 241, 237, 0.2);
   color: var(--color-muted);
   font-family: monospace;
@@ -159,6 +159,10 @@ h1 {
   font-style: normal;
 }
 
+.code-line-role em {
+  color: var(--color-accent);
+}
+
 .code-indent {
   padding-left: 28px;
 }
@@ -168,7 +172,7 @@ h1 {
     min-height: auto;
     grid-template-columns: 1fr;
     gap: 52px;
-    padding-block: 75px;
+    padding-block: 76px;
   }
 
   .hero-visual {

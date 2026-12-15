@@ -1,24 +1,29 @@
 import './Hero.css'
 
-function HeroSection() {
+function HeroSection({ content, profile }) {
   return (
     <section className="hero section-frame" id="accueil">
       <div className="hero-copy">
-        <h1><span className="hero-name">RAZATOVO Soen</span><em className="hero-role">Développeur web</em></h1>
-        <p className="hero-intro">Étudiant en BTS SIO, spécialité <strong>SLAM</strong>. Je présente ici mon parcours, mes projets et mes veilles technologiques.</p>
-        <div className="hero-actions"><a className="button button-primary" href="#documentations">Découvrir mon parcours <span aria-hidden="true">↓</span></a></div>
+        <h1><span className="hero-name">{profile.name}</span><em className="hero-role">{content.role}</em></h1>
+        <p className="hero-intro">{content.intro}</p>
+        <div className="hero-actions"><a className="button button-primary" href="#a-propos">{content.callToAction} <span aria-hidden="true">↓</span></a></div>
       </div>
       <div className="hero-visual" aria-label="Illustration abstraite du développement web">
         <div className="visual-grid" />
         <div className="code-window">
           <div className="window-bar"><span /><span /><span /><code>index.html</code></div>
           <div className="code-content">
-            <span className="code-line"><i>01</i><b>&lt;main&gt;</b></span>
-            <span className="code-line code-indent"><i>02</i><strong>Développeur web</strong></span>
-            <span className="code-line code-indent"><i>03</i><em>Applications web, mobiles et lourdes</em></span>
-            <span className="code-line code-indent"><i>04</i><em>Bases de données via API REST</em></span>
-            <span className="code-line code-indent"><i>05</i><em>Déploiement et maintenance au cours d’un projet</em></span>
-            <span className="code-line"><i>06</i><b>&lt;/main&gt;</b></span>
+            {content.codeLines.map((line, index) => (
+              <span
+                className={`code-line${index > 0 && index < content.codeLines.length - 1 ? ' code-indent' : ''}${index === 1 ? ' code-line-role' : ''}`}
+                key={line}
+              >
+                <i>{String(index + 1).padStart(2, '0')}</i>
+                {index === 0 || index === content.codeLines.length - 1
+                  ? <b>{line}</b>
+                  : <em>{line}</em>}
+              </span>
+            ))}
           </div>
         </div>
       </div>

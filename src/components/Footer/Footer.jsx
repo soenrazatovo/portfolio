@@ -1,8 +1,8 @@
 import './Footer.css'
 
-function Footer() {
+function Footer({ profile }) {
   return (
-    <footer className="site-footer"><span>© 2026 RAZATOVO Soen</span><span>Portfolio étudiant · BTS SIO SLAM</span><span>Hébergé avec soin</span></footer>
+    <footer className="site-footer"><span>© {new Date().getFullYear()} {profile.name}</span><span>{profile.studyLabel}</span><span>{profile.footerNote}</span></footer>
   )
 }
 

@@ -21,7 +21,7 @@ function DocumentationSection({ content, documentationItems, sectionNumber }) {
               <p>{item.description}</p>
             </div>
             <span className="document-status">{item.linkPlaceholder ? 'Lien à renseigner' : 'Disponible'}</span>
-            <a className="icon-button" href={item.href} aria-label={`${item.linkLabel} — ${item.title}`}>
+            <a className="icon-button" target="_blank" href={item.href} aria-label={`${item.linkLabel} — ${item.title}`}>
               ↗
             </a>
           </article>

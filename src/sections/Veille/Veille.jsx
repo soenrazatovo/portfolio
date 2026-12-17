@@ -18,7 +18,7 @@ function VeilleSection({ content, technologyVeilles, sectionNumber }) {
             <h3>{veille.title}</h3>
             <p>{veille.description}</p>
             <div className="tag-list">{veille.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            <a className="veille-download" href={veille.pdfHref} download>
+            <a className="veille-download" href={veille.pdfHref} target="_blank" rel="noopener noreferrer">
               {veille.pdfLabel} <span aria-hidden="true">↓</span>
             </a>
           </article>

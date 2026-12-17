@@ -37,8 +37,8 @@ function ProjectsSection({
                 <h4>{project.title}</h4>
                 <p>{project.description}</p>
               </div>
-              <a className="project-link" href={project.href}>
-                {project.linkLabel} <span aria-hidden="true">↗</span>
+              <a className="project-link" href={`?projet=${encodeURIComponent(project.id)}`}>
+                Voir les ressources <span aria-hidden="true">↗</span>
               </a>
             </article>
           ))}
@@ -53,12 +53,18 @@ function ProjectsSection({
               <p className="project-period">{project.period}</p>
               <h4>{project.title}</h4>
               <p>{project.description}</p>
-              <ul>
-                {project.details.map((detail) => <li key={detail}>{detail}</li>)}
-              </ul>
-              <a className="project-link" href={project.href} target="_blank" rel="noreferrer">
-                {project.linkLabel} <span aria-hidden="true">↗</span>
-              </a>
+              {project.details.length > 0 && (
+                <ul>
+                  {project.details.map((detail) => <li key={detail}>{detail}</li>)}
+                </ul>
+              )}
+              <div className="project-links">
+                {project.links.map((link) => (
+                  <a className="project-link" href={link.href} key={link.href} target="_blank" rel="noreferrer">
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
             </article>
           ))}
         </div>

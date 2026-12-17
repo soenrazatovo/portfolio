@@ -5,6 +5,7 @@ import AboutSection from './sections/About/About'
 import ContactSection from './sections/Contact/Contact'
 import FormationSection from './sections/Formation/Formation'
 import HeroSection from './sections/Hero/Hero'
+import ProjectResourcesPage from './sections/Projects/ProjectResources'
 import ProjectsSection from './sections/Projects/Projects'
 import TechnologiesSection from './sections/Technologies/Technologies'
 import VeilleSection from './sections/Veille/Veille'
@@ -31,14 +32,29 @@ import {
 } from './data/portfolioData'
 
 function App() {
+  const projectId = new URLSearchParams(window.location.search).get('projet')
+  const selectedProject = schoolProjects.find((project) => project.id === projectId)
+
   useEffect(() => {
-    document.title = siteMetadata.title
+    document.title = selectedProject
+      ? `${selectedProject.title} — ${siteMetadata.title}`
+      : projectId
+        ? `Projet introuvable — ${siteMetadata.title}`
+        : siteMetadata.title
 
     const description = document.querySelector('meta[name="description"]')
     if (description) {
-      description.setAttribute('content', siteMetadata.description)
+      description.setAttribute('content', selectedProject?.description ?? siteMetadata.description)
     }
-  }, [])
+
+    if (!projectId && window.location.hash === '#projets') {
+      document.getElementById('projets')?.scrollIntoView()
+    }
+  }, [projectId, selectedProject])
+
+  if (projectId) {
+    return <ProjectResourcesPage project={selectedProject} profile={profile} />
+  }
 
   return (
     <div className="site-shell">
